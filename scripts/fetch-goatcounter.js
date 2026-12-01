@@ -1,11 +1,12 @@
 // Henter besøgstal fra GoatCounter og gemmer dem i stats-historik.md.
-// Hver kørsel opdaterer de seneste DAYS døgn (standard 2: i går + i dag),
-// så gårsdagens tal bliver endelige, og dagens tal er med indtil kørslen.
+// Hver kørsel opdaterer de seneste DAYS døgn (standard 7), så gårsdagens tal
+// bliver endelige, dagens tal er med indtil kørslen, og huller bliver udfyldt.
+// Et døgn, der ikke kan hentes, beholder sine gamle rækker.
 //
 // Miljøvariabler:
 //   GOATCOUNTER_TOKEN  API-nøgle med læseadgang til statistik (påkrævet)
 //   GOATCOUNTER_SITE   site-kode, fx "forza20" (standard)
-//   DAYS               antal døgn bagud inkl. i dag (standard 2, brug fx 365 til at hente historik)
+//   DAYS               antal døgn bagud inkl. i dag (standard 7, brug fx 365 til at hente historik)
 //
 // Alle tal er unikke besøgende pr. UTC-døgn (GoatCounters lokationer og
 // skærmstørrelser findes kun i UTC).
@@ -15,7 +16,7 @@ const path = require('path');
 
 const TOKEN = process.env.GOATCOUNTER_TOKEN;
 const SITE = process.env.GOATCOUNTER_SITE || 'forza20';
-const DAYS = Math.max(1, parseInt(process.env.DAYS || '2', 10));
+const DAYS = Math.max(1, parseInt(process.env.DAYS || '7', 10));
 const FILE = path.join(__dirname, '..', 'stats-historik.md');
 const API = `https://${SITE}.goatcounter.com/api/v0`;
 
@@ -36,6 +37,13 @@ async function get(endpoint, params) {
       const wait = Math.min(parseInt(res.headers.get('X-Rate-Limit-Reset') || '2', 10) + 1, 60);
       console.log(`  Rate limit nået, venter ${wait} s`);
       await sleep(wait * 1000);
+      continue;
+    }
+    // GoatCounter svarer af og til 404 "not found" på et gyldigt kald; samme kald
+    // virker lige efter.
+    if (res.status === 404 && attempt < 4) {
+      console.log(`  404 for ${endpoint}, prøver igen (${attempt})`);
+      await sleep(1000 * attempt);
       continue;
     }
     if (!res.ok) {
@@ -74,7 +82,7 @@ async function fetchDay(date) {
   try {
     total = await get('/stats/total', range);
   } catch (err) {
-    // GoatCounter svarer 404 for datoer før sitet blev oprettet.
+    // Vedvarende 404: døgnet springes over, og de gamle rækker beholdes.
     if (err.status === 404) return null;
     throw err;
   }
@@ -84,13 +92,14 @@ async function fetchDay(date) {
   const locations = await breakdown('locations', dayRange);
   const sizes = await breakdown('sizes', dayRange);
   const sum = rows => rows.reduce((a, r) => a + (r.count || 0), 0);
-  const t = total.total_utc ?? total.total ?? 0;
+  // total passer med lande og skærme; total_utc kan være for lav (2026-11-07).
+  const t = total.total ?? total.total_utc ?? 0;
   if (sum(locations) !== t || sum(sizes) !== t) {
     console.log(`  Afvigelse ${date}: total ${t}, lande ${sum(locations)}, skærme ${sum(sizes)}`);
   }
   const week = isoWeek(date);
   return [
-    { date, week, type: 'Total', value: 'Alle', count: total.total_utc ?? total.total ?? 0 },
+    { date, week, type: 'Total', value: 'Alle', count: t },
     ...locations.map(s => ({ date, week, type: 'Location', value: clean(s.name || s.id), count: s.count })),
     ...sizes.map(s => ({ date, week, type: 'Screen size', value: clean(s.name || s.id), count: s.count })),
   ].filter(r => r.type === 'Total' || r.count > 0);
@@ -147,8 +156,7 @@ function write(rows) {
       try {
         data = await get('/stats/total', { start: `${chunk[0]}T00:00:00Z`, end: `${chunk[chunk.length - 1]}T23:59:59Z` });
       } catch (err) {
-        // 404 = perioden starter før sitet fandtes. Hent dagene enkeltvis,
-        // så dagene efter oprettelsen i samme periode ikke går tabt.
+        // Vedvarende 404: hent dagene enkeltvis, så ingen går tabt.
         if (err.status === 404) { chunk.forEach(d => active.add(d)); continue; }
         throw err;
       }
@@ -173,12 +181,14 @@ function write(rows) {
       continue;
     }
     const rows = await fetchDay(date);
-    if (!rows) { skipped++; continue; }
+    if (!rows) { skipped++; console.log(`::warning::${date} kunne ikke hentes (404); gamle rækker beholdes`); continue; }
     console.log(`${date}: ${rows[0].count} besøgende, ${rows.length - 1} opdelingsrækker`);
     fresh.push(...rows);
   }
-  if (skipped) console.log(`Sprang ${skipped} døgn over (før sitet blev oprettet).`);
-  const kept = readExisting().filter(r => !dates.includes(r.date));
+  if (skipped) console.log(`Sprang ${skipped} døgn over (gamle rækker beholdt).`);
+  // Erstat kun døgn, der faktisk blev hentet.
+  const fetched = new Set(fresh.map(r => r.date));
+  const kept = readExisting().filter(r => !fetched.has(r.date));
   write([...kept, ...fresh]);
   console.log(`Gemte ${kept.length + fresh.length} rækker i stats-historik.md`);
 })().catch(err => { console.error(err.message); process.exit(1); });

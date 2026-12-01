@@ -24,5 +24,5 @@ Et GitHub Actions-workflow henter hver dag antal besøgende i alt, pr. land (loc
 ## Bemærk
 
 - Tallene er unikke besøgende pr. UTC-døgn. GoatCounter har kun lokationer og skærmstørrelser i UTC.
-- Hver kørsel overskriver i går og i dag, så gårsdagens tal bliver endelige.
+- Hver kørsel overskriver de seneste 7 døgn, så gårsdagens tal bliver endelige, og huller bliver udfyldt. Et døgn, der ikke kan hentes, beholder sine gamle tal.
 - Filtrene virker hver for sig: GoatCounter oplyser ikke land og skærmstørrelse kombineret.
