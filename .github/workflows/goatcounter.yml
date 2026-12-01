@@ -9,7 +9,7 @@ on:
       days:
         description: 'Antal døgn bagud inkl. i dag (fx 365 for at hente historik)'
         required: false
-        default: '2'
+        default: '7'
 
 permissions:
   contents: write
@@ -32,7 +32,7 @@ jobs:
         env:
           GOATCOUNTER_TOKEN: ${{ secrets.GOATCOUNTER_TOKEN }}
           GOATCOUNTER_SITE: forza20
-          DAYS: ${{ github.event.inputs.days || '2' }}
+          DAYS: ${{ github.event.inputs.days || '7' }}
         run: node scripts/fetch-goatcounter.js
 
       - name: Gem ændringer
