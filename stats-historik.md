@@ -7,7 +7,7 @@ Rediger ikke tabellen i hånden; rækker for de seneste døgn bliver overskrevet
 - **Type = Location:** besøgende pr. land
 - **Type = Screen size:** besøgende pr. skærmstørrelse
 
-Senest opdateret: 2026-11-30T02:58:06Z
+Senest opdateret: 2026-12-01T08:51:15Z
 
 | Dato | Uge | Type | Værdi | Besøgende |
 | --- | --- | --- | --- | ---: |
@@ -402,13 +402,32 @@ Senest opdateret: 2026-11-30T02:58:06Z
 | 2026-10-27 | 2026-W44 | Location | Denmark | 3 |
 | 2026-10-27 | 2026-W44 | Screen size | phone | 2 |
 | 2026-10-27 | 2026-W44 | Screen size | desktop | 1 |
+| 2026-10-28 | 2026-W44 | Total | Alle | 2 |
+| 2026-10-28 | 2026-W44 | Location | United States | 2 |
+| 2026-10-28 | 2026-W44 | Screen size | desktop | 2 |
+| 2026-10-29 | 2026-W44 | Total | Alle | 4 |
+| 2026-10-29 | 2026-W44 | Location | Denmark | 4 |
+| 2026-10-29 | 2026-W44 | Screen size | desktop | 3 |
+| 2026-10-29 | 2026-W44 | Screen size | phone | 1 |
 | 2026-10-30 | 2026-W44 | Total | Alle | 1 |
 | 2026-10-30 | 2026-W44 | Location | Denmark | 1 |
 | 2026-10-30 | 2026-W44 | Screen size | desktop | 1 |
+| 2026-10-31 | 2026-W44 | Total | Alle | 0 |
+| 2026-11-01 | 2026-W44 | Total | Alle | 0 |
+| 2026-11-02 | 2026-W45 | Total | Alle | 4 |
+| 2026-11-02 | 2026-W45 | Location | Denmark | 4 |
+| 2026-11-02 | 2026-W45 | Screen size | desktop | 2 |
+| 2026-11-02 | 2026-W45 | Screen size | phone | 2 |
 | 2026-11-03 | 2026-W45 | Total | Alle | 2 |
 | 2026-11-03 | 2026-W45 | Location | Denmark | 2 |
 | 2026-11-03 | 2026-W45 | Screen size | desktop | 1 |
 | 2026-11-03 | 2026-W45 | Screen size | phone | 1 |
+| 2026-11-04 | 2026-W45 | Total | Alle | 26 |
+| 2026-11-04 | 2026-W45 | Location | Denmark | 25 |
+| 2026-11-04 | 2026-W45 | Location | Chile | 1 |
+| 2026-11-04 | 2026-W45 | Screen size | phone | 18 |
+| 2026-11-04 | 2026-W45 | Screen size | desktop | 6 |
+| 2026-11-04 | 2026-W45 | Screen size | desktophd | 2 |
 | 2026-11-05 | 2026-W45 | Total | Alle | 7 |
 | 2026-11-05 | 2026-W45 | Location | United States | 4 |
 | 2026-11-05 | 2026-W45 | Location | Denmark | 2 |
@@ -416,32 +435,80 @@ Senest opdateret: 2026-11-30T02:58:06Z
 | 2026-11-05 | 2026-W45 | Screen size | desktop | 3 |
 | 2026-11-05 | 2026-W45 | Screen size | phone | 2 |
 | 2026-11-05 | 2026-W45 | Screen size | tablet | 2 |
-| 2026-11-07 | 2026-W45 | Total | Alle | 0 |
+| 2026-11-06 | 2026-W45 | Total | Alle | 5 |
+| 2026-11-06 | 2026-W45 | Location | Denmark | 4 |
+| 2026-11-06 | 2026-W45 | Location | United States | 1 |
+| 2026-11-06 | 2026-W45 | Screen size | desktop | 2 |
+| 2026-11-06 | 2026-W45 | Screen size | phone | 2 |
+| 2026-11-06 | 2026-W45 | Screen size | desktophd | 1 |
+| 2026-11-07 | 2026-W45 | Total | Alle | 1 |
 | 2026-11-07 | 2026-W45 | Location | Denmark | 1 |
 | 2026-11-07 | 2026-W45 | Screen size | desktophd | 1 |
+| 2026-11-08 | 2026-W45 | Total | Alle | 1 |
+| 2026-11-08 | 2026-W45 | Location | Denmark | 1 |
+| 2026-11-08 | 2026-W45 | Screen size | phone | 1 |
+| 2026-11-09 | 2026-W46 | Total | Alle | 1 |
+| 2026-11-09 | 2026-W46 | Location | Denmark | 1 |
+| 2026-11-09 | 2026-W46 | Screen size | desktop | 1 |
 | 2026-11-10 | 2026-W46 | Total | Alle | 1 |
 | 2026-11-10 | 2026-W46 | Location | Denmark | 1 |
 | 2026-11-10 | 2026-W46 | Screen size | desktop | 1 |
+| 2026-11-11 | 2026-W46 | Total | Alle | 0 |
 | 2026-11-12 | 2026-W46 | Total | Alle | 1 |
 | 2026-11-12 | 2026-W46 | Location | Denmark | 1 |
 | 2026-11-12 | 2026-W46 | Screen size | desktop | 1 |
+| 2026-11-13 | 2026-W46 | Total | Alle | 1 |
+| 2026-11-13 | 2026-W46 | Location | Denmark | 1 |
+| 2026-11-13 | 2026-W46 | Screen size | desktop | 1 |
 | 2026-11-14 | 2026-W46 | Total | Alle | 3 |
 | 2026-11-14 | 2026-W46 | Location | Denmark | 3 |
 | 2026-11-14 | 2026-W46 | Screen size | phone | 3 |
+| 2026-11-15 | 2026-W46 | Total | Alle | 0 |
+| 2026-11-16 | 2026-W47 | Total | Alle | 0 |
 | 2026-11-17 | 2026-W47 | Total | Alle | 7 |
 | 2026-11-17 | 2026-W47 | Location | Denmark | 5 |
 | 2026-11-17 | 2026-W47 | Location | United States | 2 |
 | 2026-11-17 | 2026-W47 | Screen size | desktop | 5 |
 | 2026-11-17 | 2026-W47 | Screen size | phone | 1 |
 | 2026-11-17 | 2026-W47 | Screen size | tablet | 1 |
+| 2026-11-18 | 2026-W47 | Total | Alle | 1 |
+| 2026-11-18 | 2026-W47 | Location | Denmark | 1 |
+| 2026-11-18 | 2026-W47 | Screen size | desktophd | 1 |
 | 2026-11-19 | 2026-W47 | Total | Alle | 1 |
 | 2026-11-19 | 2026-W47 | Location | Denmark | 1 |
 | 2026-11-19 | 2026-W47 | Screen size | desktop | 1 |
+| 2026-11-20 | 2026-W47 | Total | Alle | 3 |
+| 2026-11-20 | 2026-W47 | Location | Denmark | 3 |
+| 2026-11-20 | 2026-W47 | Screen size | desktop | 2 |
+| 2026-11-20 | 2026-W47 | Screen size | phone | 1 |
 | 2026-11-21 | 2026-W47 | Total | Alle | 2 |
 | 2026-11-21 | 2026-W47 | Location | Denmark | 2 |
 | 2026-11-21 | 2026-W47 | Screen size | phone | 2 |
+| 2026-11-22 | 2026-W47 | Total | Alle | 0 |
+| 2026-11-23 | 2026-W48 | Total | Alle | 4 |
+| 2026-11-23 | 2026-W48 | Location | Denmark | 4 |
+| 2026-11-23 | 2026-W48 | Screen size | phone | 2 |
+| 2026-11-23 | 2026-W48 | Screen size | desktop | 1 |
+| 2026-11-23 | 2026-W48 | Screen size | desktophd | 1 |
 | 2026-11-24 | 2026-W48 | Total | Alle | 1 |
 | 2026-11-24 | 2026-W48 | Location | Denmark | 1 |
 | 2026-11-24 | 2026-W48 | Screen size | desktop | 1 |
+| 2026-11-25 | 2026-W48 | Total | Alle | 3 |
+| 2026-11-25 | 2026-W48 | Location | Denmark | 3 |
+| 2026-11-25 | 2026-W48 | Screen size | phone | 3 |
+| 2026-11-26 | 2026-W48 | Total | Alle | 6 |
+| 2026-11-26 | 2026-W48 | Location | Denmark | 4 |
+| 2026-11-26 | 2026-W48 | Location | United States | 2 |
+| 2026-11-26 | 2026-W48 | Screen size | desktop | 3 |
+| 2026-11-26 | 2026-W48 | Screen size | phone | 2 |
+| 2026-11-26 | 2026-W48 | Screen size | tablet | 1 |
 | 2026-11-27 | 2026-W48 | Total | Alle | 0 |
-| 2026-11-30 | 2026-W49 | Total | Alle | 0 |
+| 2026-11-28 | 2026-W48 | Total | Alle | 0 |
+| 2026-11-29 | 2026-W48 | Total | Alle | 0 |
+| 2026-11-30 | 2026-W49 | Total | Alle | 2 |
+| 2026-11-30 | 2026-W49 | Location | Denmark | 2 |
+| 2026-11-30 | 2026-W49 | Screen size | desktop | 1 |
+| 2026-11-30 | 2026-W49 | Screen size | phone | 1 |
+| 2026-12-01 | 2026-W49 | Total | Alle | 1 |
+| 2026-12-01 | 2026-W49 | Location | Denmark | 1 |
+| 2026-12-01 | 2026-W49 | Screen size | unknown | 1 |
