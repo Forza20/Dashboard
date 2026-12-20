@@ -7,7 +7,7 @@ Rediger ikke tabellen i hånden; rækker for de seneste døgn bliver overskrevet
 - **Type = Location:** besøgende pr. land
 - **Type = Screen size:** besøgende pr. skærmstørrelse
 
-Senest opdateret: 2026-12-19T00:54:30Z
+Senest opdateret: 2026-12-20T00:03:37Z
 
 | Dato | Uge | Type | Værdi | Besøgende |
 | --- | --- | --- | --- | ---: |
@@ -540,3 +540,4 @@ Senest opdateret: 2026-12-19T00:54:30Z
 | 2026-12-17 | 2026-W51 | Total | Alle | 0 |
 | 2026-12-18 | 2026-W51 | Total | Alle | 0 |
 | 2026-12-19 | 2026-W51 | Total | Alle | 0 |
+| 2026-12-20 | 2026-W51 | Total | Alle | 0 |
